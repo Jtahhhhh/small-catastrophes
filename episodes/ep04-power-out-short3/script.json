@@ -1,0 +1,138 @@
+{
+ "title": "In 2021, Texas almost lost power for weeks",
+ "voice": "bm_george",
+ "speed": 0.95,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "hook": "In 2021, Texas almost lost power for weeks",
+ "vertical": true,
+ "vstyle": "full",
+ "source_episode": "ep04-power-out",
+ "source_shots": [
+  27,
+  28,
+  29
+ ],
+ "shots": [
+  {
+   "set": "street",
+   "stamp": "TEXAS, 2021",
+   "vo": true,
+   "dark": 0.5,
+   "variant": {
+    "sky": "night",
+    "sign": "NO POWER",
+    "atm": "OFF"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "actors": [
+    {
+     "id": "c",
+     "crowd": {
+      "n": 4,
+      "seed": 4901,
+      "area": [
+       -200,
+       800,
+       2100,
+       1000
+      ],
+      "walk": "both",
+      "speed": 50
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "In February 2021, a deep freeze knocked out about half of Texas's power generation.",
+     "source": "ERCOT, via KUTV (2021): 48.6% of generation lost"
+    },
+    {
+     "text": "More than four million homes and businesses went dark, in sub-zero cold.",
+     "source": "ABC News (2021)"
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "variant": {
+    "sky": "night",
+    "hallSign": "GRID CONTROL"
+   },
+   "dark": 0.35,
+   "camera": {
+    "size": "medium",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      960,
+      985
+     ],
+     "actions": [
+      {
+       "do": "raise",
+       "at": 2.5,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "text": "The grid operator later said it came four minutes and thirty-seven seconds from a collapse that could have lasted weeks.",
+     "card": {
+      "big": "4:37",
+      "small": "minutes from a full collapse"
+     },
+     "source": "ERCOT (2021), via Texas Public Radio"
+    },
+    {
+     "text": "It survived by cutting millions of customers off on purpose."
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "hallSign": "WATER WORKS"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "headline": {
+    "paper": "THE MORNING STANDARD",
+    "date": "22 February 2021",
+    "text": "BOIL YOUR WATER",
+    "sub": "Millions still under notices after the freeze",
+    "source": "Illustration · NPR reporting"
+   },
+   "lines": [
+    {
+     "text": "A week later, more than eight and a half million Texans were still being told to boil their water.",
+     "source": "TCEQ via NPR (2021)"
+    },
+    {
+     "text": "The state later counted two hundred and forty-six deaths linked to the storm.",
+     "source": "Texas DSHS (2021)"
+    },
+    {
+     "text": "The full story is on Small Catastrophes."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "title": "Your fridge has 4 hours. Then what?",
+ "voice": "bm_george",
+ "speed": 0.95,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "hook": "Your fridge has 4 hours. Then what?",
+ "vertical": true,
+ "vstyle": "full",
+ "source_episode": "ep04-power-out",
+ "source_shots": [
+  0,
+  1,
+  9,
+  10,
+  11
+ ],
+ "shots": [
+  {
+   "set": "street",
+   "stamp": "HOUR 0",
+   "variant": {
+    "sky": "dusk",
+    "sign": "OPEN",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      760,
+      985
+     ]
+    },
+    {
+     "id": "tally",
+     "who": "tally",
+     "at": [
+      1560,
+      300
+     ],
+     "scale": 0.95,
+     "perch": true
+    }
+   ],
+   "lines": [
+    {
+     "text": "At seven o'clock on a Monday evening, the power goes out. Everywhere. For one week."
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "dark": 0.72,
+   "glow": [
+    1450,
+    700,
+    520
+   ],
+   "variant": {
+    "sky": "night"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "shrug",
+       "at": 1.2,
+       "dur": 1.6
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "You have four hours before the food in your fridge is unsafe.",
+     "source": "USDA / FoodSafety.gov"
+    },
+    {
+     "text": "After that, a week without power gets strange."
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "transition": "iris",
+   "stamp": "HOUR 4",
+   "dark": 0.66,
+   "glow": [
+    1450,
+    700,
+    520
+   ],
+   "variant": {
+    "sky": "night"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "point-left",
+       "at": 2.5,
+       "dur": 2.5
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Hour four. The fridge has been warming up all evening.",
+     "source": "USDA / FoodSafety.gov"
+    },
+    {
+     "text": "Milk, meat, leftovers: by official advice, they're now in the bin."
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "FRIDGE: 4 hours",
+     "Milk: bin",
+     "Chicken: bin",
+     "Leftovers: bin",
+     "FREEZER (full): 48 h",
+     "FREEZER (half): 24 h",
+     "Ice cream: tonight"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "lines": [
+    {
+     "text": "A full freezer holds out for about two days, if you stop opening it to check.",
+     "source": "USDA / FoodSafety.gov"
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "transition": "tear",
+   "stamp": "HOUR 8",
+   "vo": true,
+   "dark": 0.45,
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "actors": [
+    {
+     "id": "c",
+     "crowd": {
+      "n": 4,
+      "seed": 4201,
+      "area": [
+       -200,
+       800,
+       2100,
+       1000
+      ],
+      "walk": "both",
+      "speed": 70
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "By morning, the masts start going quiet, one by one."
+    },
+    {
+     "text": "No calls, no messages, no maps, no news. Most people now know only what their street knows."
+    },
+    {
+     "text": "The full story is on Small Catastrophes."
+    }
+   ]
+  }
+ ]
+}

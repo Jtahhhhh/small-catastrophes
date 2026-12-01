@@ -54,7 +54,7 @@ def main(script_path):
         mag = np.abs(np.fft.rfft(seg * np.hanning(hop)))
         cen = float((freqs * mag).sum() / (mag.sum() + 1e-9))
         vis.append(2 if cen < 900 else 3 if cen > 2200 else 1)
-    tl = {'title': script.get('title', ep), 'vertical': script.get('vertical', False), 'hook': script.get('hook', ''), 'fps': fps, 'size': script.get('size', [1920, 1080]),
+    tl = {'title': script.get('title', ep), 'vertical': script.get('vertical', False), 'hook': script.get('hook', ''), 'vstyle': script.get('vstyle', ''), 'fps': fps, 'size': script.get('size', [1920, 1080]),
           'duration': round(t, 3), 'shots': scenes, 'amps': [round(float(a), 3) for a in amps], 'visemes': vis}
     (out / 'timeline.json').write_text(json.dumps(tl))
     print(f'{ep}: {t:.1f}s narration, {sum(len(s["lines"]) for s in scenes)} lines, {len(scenes)} shots, {synth} lines synthesised')

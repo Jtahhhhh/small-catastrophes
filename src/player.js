@@ -185,6 +185,12 @@ function renderShot(sh, t, i) {
   if (mv === 'push') z = 1 + 0.08 * k; if (mv === 'pull') z = 1.08 - 0.08 * k;
   const out = cv(W, H), o = out.getContext('2d');
   o.translate(W / 2, H / 2); o.scale(z, z); o.translate(-W / 2, -H / 2); o.drawImage(scene, 0, 0); o.setTransform(1, 0, 0, 1, 0, 0);
+  if (sh.dark) {   // blackout: darken the scene, optionally leaving a warm candle/torch glow at sh.glow [x, y, r]
+    const a = sh.dark, d = `rgba(10,12,30,${a})`;
+    if (sh.glow) { const [gx, gy, gr] = sh.glow, g = o.createRadialGradient(gx, gy, gr * 0.15, gx, gy, gr);
+      g.addColorStop(0, 'rgba(255,190,90,0.10)'); g.addColorStop(0.35, `rgba(10,12,30,${a * 0.35})`); g.addColorStop(1, d); o.fillStyle = g; }
+    else o.fillStyle = d;
+    o.fillRect(0, 0, W, H); }
   BOIL.seed = 20 + boil; resetParts();
   if (!sh.chart && !sh.map) { const ls = sh.lines.filter(l => l.card); ls.forEach((l, n) => { const until = n + 1 < ls.length ? ls[n + 1].start : sh.end; if (t <= until) card(o, TL.vertical ? 1030 : 1330, 90, 500, 280, l.card.big, l.card.small, t - l.start); }); }
   if (sh.headline) headline(o, sh.headline, lt);
@@ -272,7 +278,41 @@ function renderIntro(sh, t, i) {
 
 // ---------- vertical 9:16: hook on top, the shot cropped near-square in the middle, big captions below ----------
 let VBG = null;
+// v2 (TL.vstyle === 'full'): the shot fills the upper 80% of the frame, cropped tight on whoever the camera is on,
+// with a punch-in on the very first frames, the hook big over the picture for 3 s, captions in a strip below.
+function verticalFull(out, sh, t, i) {
+  const VW = 1080, VH = 1920, v = cv(VW, VH), o = v.getContext('2d');
+  if (!VBG) { VBG = cv(VW, VH); paper(VBG.getContext('2d'), VW, VH, { base: '#2a211b', vignette: 0.55, seed: 33 }); }
+  o.drawImage(VBG, 0, 0);
+  const board = sh.chart || sh.map || sh.insert || sh.panels || sh.headline;
+  const ph = 1540, cw = sh.insert ? 1560 : board ? 1350 : Math.round(H * VW / ph);
+  const onA = (sh.actors || []).find(a => a.id === (sh.camera || {}).on) || (sh.actors || []).find(a => a.id === 'mortimer' || a.id === 'gristle');
+  const cx = sh.vcrop ?? (sh.set === 'desk' && (sh.chart || sh.map) ? SETS.desk.chartBox.cx : board ? W / 2 : onA ? onA.at[0] : W / 2 + (sh.vshift || 0));
+  const sx = Math.max(0, Math.min(W - cw, cx - cw / 2));
+  const z = t < 0.8 ? 1 + 0.12 * (1 - ease(t / 0.8)) : 1;          // punch-in so frame 0 is already moving
+  o.save(); o.beginPath(); o.rect(0, 0, VW, ph); o.clip();
+  if (board) { const dh = Math.round(H * VW / cw); o.drawImage(out, sx, 0, cw, H, 0, (ph - dh) / 2, VW, dh); }
+  else { o.translate(VW / 2, ph / 2); o.scale(z, z); o.translate(-VW / 2, -ph / 2); o.drawImage(out, sx, 0, cw, H, 0, 0, VW, ph); }
+  o.restore();
+  BOIL.seed = 80 + (Math.floor(i / 2) % 3); resetParts();
+  ink(o, [[0, ph], [VW, ph + 3]], { size: 9 });
+  if (t < 3.2) {   // hook over the picture
+    const a = t < 2.8 ? 1 : 1 - (t - 2.8) / 0.4; o.save(); o.globalAlpha = a;
+    const g = o.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(20,14,10,0.95)'); g.addColorStop(0.6, 'rgba(20,14,10,0.8)'); g.addColorStop(1, 'rgba(20,14,10,0)'); o.fillStyle = g; o.fillRect(0, 0, VW, 640);
+    const words = (TL.hook || '').split(' '), rows = []; let cur = '';
+    for (const w of words) { if ((cur + ' ' + w).trim().length > 14) { rows.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) rows.push(cur);
+    rows.forEach((r, n) => titleText(o, r.toUpperCase(), VW / 2, 190 + n * 100, 80, { seed: 90 + n, fill: n === rows.length - 1 ? '#e8b04a' : PAL.cream }));
+    o.restore(); }
+  const line = sh.lines.find(l => t >= l.start && t < l.end + 0.3);
+  if (line) { const c = captionFor(line, t).toUpperCase(), ws = c.split(' '), half = c.length > 18 ? Math.ceil(ws.length / 2) : ws.length;
+    titleText(o, ws.slice(0, half).join(' '), VW / 2, ph + 120, 70, { seed: 21 + c.length });
+    if (half < ws.length) titleText(o, ws.slice(half).join(' '), VW / 2, ph + 215, 70, { seed: 22 + c.length }); }
+  LOGO = LOGO || logoCanvas(520); o.drawImage(LOGO, 40, VH - 120, 80, 80);
+  handText(o, 'SMALL CATASTROPHES · full episode on the channel', 590, VH - 78, { size: 30, weight: 'normal', color: '#cbbb94' });
+  return v;
+}
 function vertical(out, sh, t, i) {
+  if (TL.vstyle === 'full') return verticalFull(out, sh, t, i);
   const VW = 1080, VH = 1920, v = cv(VW, VH), o = v.getContext('2d');
   if (!VBG) { VBG = cv(VW, VH); paper(VBG.getContext('2d'), VW, VH, { base: '#2a211b', vignette: 0.55, seed: 33 }); }
   o.drawImage(VBG, 0, 0);
