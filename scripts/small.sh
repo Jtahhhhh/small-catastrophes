@@ -1,0 +1,2 @@
+S=$1; O=$2; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $S); VB=$(python3 -c "print(int((3.55*8*1024*1024/$D - 64000)))"); L=/tmp/pl_$(basename $(dirname $S))
+ffmpeg -y -v error -i $S -c:v libx264 -preset slow -tune animation -b:v $VB -pass 1 -passlogfile $L -an -f mp4 /dev/null && ffmpeg -y -v error -i $S -c:v libx264 -preset slow -tune animation -b:v $VB -pass 2 -passlogfile $L -c:a aac -b:a 64k -movflags +faststart $O
