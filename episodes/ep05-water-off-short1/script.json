@@ -1,0 +1,192 @@
+{
+ "title": "Your toilet has exactly one flush left.",
+ "voice": "bm_george",
+ "speed": 0.95,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "thumbnail": [
+  {
+   "time": 21.5,
+   "shift": 380,
+   "title": [
+    "1 FLUSH",
+    "LEFT"
+   ],
+   "stamp": "NO WATER",
+   "accent": 1
+  },
+  {
+   "time": 136.0,
+   "shift": 380,
+   "title": [
+    "NO WATER",
+    "7 DAYS"
+   ],
+   "stamp": "WHAT IF?",
+   "accent": 1
+  }
+ ],
+ "hook": "Your toilet has exactly one flush left.",
+ "vertical": true,
+ "vstyle": "full",
+ "source_episode": "ep05-water-off",
+ "source_shots": [
+  0,
+  1,
+  13,
+  14
+ ],
+ "shots": [
+  {
+   "set": "home",
+   "stamp": "HOUR 0",
+   "variant": {
+    "sky": "dusk"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "shrug",
+       "at": 2.6,
+       "dur": 1.6
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "At seven o'clock on a Tuesday morning, you turn on the tap, and nothing comes out."
+    },
+    {
+     "text": "Not in your house. Not anywhere in town. For one week."
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "TOILET TANK: 1 flush",
+     "Kettle: half full",
+     "Bath: empty",
+     "Bottled: 2 litres"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "lines": [
+    {
+     "text": "Right now, the most valuable water you own is sitting in the tank behind your toilet."
+    },
+    {
+     "text": "It's exactly one flush.",
+     "source": "U.S. Energy Policy Act 1992: 1.6 gal per flush max"
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "transition": "ink",
+   "stamp": "DAY 1",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "point-left",
+       "at": 2.0,
+       "dur": 2.5
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Day one, and that single flush has been used."
+    },
+    {
+     "text": "Every house learns the same trick: pour a bucket of water into the bowl, and it flushes. Then you need another bucket."
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "transition": "tear",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "WATER",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "actors": [
+    {
+     "id": "q",
+     "crowd": {
+      "n": 6,
+      "seed": 6401,
+      "area": [
+       200,
+       920,
+       1500,
+       1000
+      ],
+      "queue": true,
+      "fidget": true
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "The city sets up water points in car parks. Trucks of bottles, and a long, polite queue."
+    },
+    {
+     "text": "Emergency advice says to store one gallon per person, per day, for at least three days.",
+     "card": {
+      "big": "1 gal",
+      "small": "per person, per day"
+     },
+     "source": "CDC; Ready.gov"
+    },
+    {
+     "text": "The full story is on Small Catastrophes."
+    }
+   ]
+  }
+ ]
+}
