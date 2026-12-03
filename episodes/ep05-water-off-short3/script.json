@@ -1,5 +1,5 @@
 {
- "title": "These cities already lost their water",
+ "title": "Cape Town nearly switched off the taps for 4 million people.",
  "voice": "bm_george",
  "speed": 0.95,
  "fps": 24,
@@ -9,176 +9,41 @@
  ],
  "thumbnail": [
   {
-   "time": 21.5,
-   "shift": 380,
+   "time": 12.0,
    "title": [
     "1 FLUSH",
     "LEFT"
    ],
-   "stamp": "NO WATER",
-   "accent": 1
-  },
-  {
-   "time": 136.0,
-   "shift": 380,
-   "title": [
-    "NO WATER",
-    "7 DAYS"
-   ],
-   "stamp": "WHAT IF?",
-   "accent": 1
+   "accent": 1,
+   "shift": 0,
+   "size": 210,
+   "ty": 330,
+   "face": {}
   }
  ],
- "hook": "These cities already lost their water",
+ "hook": "Cape Town nearly switched off the taps for 4 million people.",
  "vertical": true,
  "vstyle": "full",
  "source_episode": "ep05-water-off",
  "source_shots": [
-  26,
-  27,
-  28,
-  29
+  52,
+  53,
+  47,
+  48
  ],
  "shots": [
   {
    "set": "street",
-   "stamp": "JACKSON, 2022",
-   "vo": true,
-   "variant": {
-    "sky": "day",
-    "sign": "WATER",
-    "atm": "CASH"
-   },
-   "camera": {
-    "size": "wide",
-    "move": "pan-left"
-   },
-   "actors": [
-    {
-     "id": "q",
-     "crowd": {
-      "n": 6,
-      "seed": 6901,
-      "area": [
-       200,
-       920,
-       1500,
-       1000
-      ],
-      "queue": true,
-      "fidget": true
-     }
-    }
-   ],
-   "lines": [
-    {
-     "text": "In August 2022, flooding hit the main treatment plant in Jackson, Mississippi, whose pumps were already failing.",
-     "source": "NPR (2022)"
-    },
-    {
-     "text": "More than a hundred and fifty thousand people lost safe drinking water.",
-     "card": {
-      "big": "150,000",
-      "small": "without safe water"
-     },
-     "source": "NPR (2022)"
-    }
-   ]
-  },
-  {
-   "set": "hall",
-   "vo": true,
-   "variant": {
-    "sky": "day",
-    "hallSign": "WATER WORKS"
-   },
-   "camera": {
-    "size": "wide",
-    "move": "push"
-   },
-   "headline": {
-    "paper": "THE MORNING STANDARD",
-    "date": "15 September 2022",
-    "text": "BOIL NOTICE LIFTED",
-    "sub": "After nearly seven weeks",
-    "source": "Illustration · NPR reporting"
-   },
-   "lines": [
-    {
-     "text": "The boil-water notice lasted nearly seven weeks.",
-     "source": "NPR; Mississippi Free Press (2022)"
-    }
-   ]
-  },
-  {
-   "set": "busstop",
-   "transition": "tear",
-   "stamp": "ASHEVILLE, 2024",
-   "vo": true,
-   "variant": {
-    "sky": "day",
-    "busSign": "NO WATER"
-   },
-   "camera": {
-    "size": "wide",
-    "move": "pan-right"
-   },
-   "actors": [
-    {
-     "id": "s1",
-     "who": "person:7011",
-     "at": [
-      1250,
-      930
-     ],
-     "actions": [
-      {
-       "do": "point-right",
-       "at": 2.0,
-       "dur": 2.0
-      }
-     ]
-    },
-    {
-     "id": "s2",
-     "who": "person:7012",
-     "at": [
-      1480,
-      905
-     ],
-     "face": "left",
-     "age": "old"
-    }
-   ],
-   "lines": [
-    {
-     "text": "In 2024, Hurricane Helene tore up the pipes that feed Asheville, North Carolina.",
-     "source": "U.S. EPA (2024)"
-    },
-    {
-     "text": "The city-wide boil-water notice wasn't lifted until mid-November, almost eight weeks later.",
-     "card": {
-      "big": "~8 weeks",
-      "small": "to lift the notice"
-     },
-     "source": "U.S. EPA (2024)"
-    }
-   ]
-  },
-  {
-   "set": "street",
-   "transition": "ink",
    "stamp": "CAPE TOWN, 2018",
+   "variant": {
+    "sky": "day",
+    "sign": "50 L",
+    "atm": "OFF"
+   },
    "camera": {
     "size": "medium",
     "on": "mortimer",
     "move": "push"
-   },
-   "variant": {
-    "sky": "day",
-    "locale": "us",
-    "sign": "50 L",
-    "atm": "OFF"
    },
    "actors": [
     {
@@ -201,17 +66,141 @@
     {
      "text": "And in 2018, Cape Town counted down to 'Day Zero', when the taps would be switched off for four million people.",
      "source": "City of Cape Town; Wikipedia: Cape Town water crisis"
-    },
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "CAPE TOWN, 2018",
+     "50 litres",
+     "per person, per day",
+     "Day Zero: April?"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "lines": [
     {
-     "text": "Residents were limited to fifty litres a day each. It worked. Day Zero never came.",
+     "text": "Residents were limited to fifty litres a day each.",
      "card": {
       "big": "50 L",
       "small": "per person, per day"
      },
-     "source": "SAnews (2018); City of Cape Town"
-    },
+     "source": "SAnews (2018)"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "transition": "tear",
+   "stamp": "JACKSON, 2022",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "WATER",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "actors": [
     {
-     "text": "The full story is on Small Catastrophes."
+     "id": "q",
+     "crowd": {
+      "n": 6,
+      "seed": 6911,
+      "area": [
+       200,
+       920,
+       1500,
+       1000
+      ],
+      "queue": true,
+      "fidget": true
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "In August 2022, flooding hit the main treatment plant in Jackson, Mississippi, whose pumps were already failing.",
+     "source": "NPR (2022)"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "WATER",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "medium",
+    "on": [
+     850,
+     750
+    ],
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "q",
+     "crowd": {
+      "n": 6,
+      "seed": 6912,
+      "area": [
+       200,
+       920,
+       1500,
+       1000
+      ],
+      "queue": true,
+      "fidget": true
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "More than a hundred and fifty thousand people lost safe drinking water.",
+     "card": {
+      "big": "150,000",
+      "small": "without safe water"
+     },
+     "source": "NPR (2022)"
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Cape Town's Day Zero never came. Jackson wasn't so lucky."
     }
    ]
   }

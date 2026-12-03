@@ -1,5 +1,5 @@
 {
- "title": "What If the Tap Water Stopped for 7 Days?",
+ "title": "What If the Tap Water Stopped? Jackson Lived It in 2022",
  "voice": "bm_george",
  "speed": 0.95,
  "fps": 24,
@@ -100,7 +100,8 @@
     "sky": "dusk"
    },
    "camera": {
-    "size": "wide",
+    "size": "close",
+    "on": "mortimer",
     "move": "push"
    },
    "actors": [
@@ -124,7 +125,39 @@
    "lines": [
     {
      "text": "At seven o'clock on a Tuesday morning, you turn on the tap, and nothing comes out."
-    },
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "vo": true,
+   "variant": {
+    "sky": "dusk",
+    "sign": "OPEN",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "actors": [
+    {
+     "id": "c",
+     "crowd": {
+      "n": 4,
+      "seed": 6101,
+      "area": [
+       -200,
+       800,
+       2100,
+       1000
+      ],
+      "walk": "both",
+      "speed": 60
+     }
+    }
+   ],
+   "lines": [
     {
      "text": "Not in your house. Not anywhere in town. For one week."
     }
@@ -148,12 +181,50 @@
    "lines": [
     {
      "text": "Right now, the most valuable water you own is sitting in the tank behind your toilet."
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "dusk"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "raise",
+       "at": 0.3,
+       "dur": 1.4
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
     {
      "text": "It's exactly one flush.",
      "source": "U.S. Energy Policy Act 1992: 1.6 gal per flush max"
     }
    ]
+  },
+  {
+   "set": "endcard",
+   "brand": "intro",
+   "duration": 3.4,
+   "transition": "iris",
+   "tagline": "everyday systems, breaking hour by hour"
   },
   {
    "set": "street",
@@ -204,13 +275,6 @@
    ]
   },
   {
-   "set": "endcard",
-   "brand": "intro",
-   "duration": 3.4,
-   "transition": "iris",
-   "tagline": "everyday systems, breaking hour by hour"
-  },
-  {
    "set": "hall",
    "transition": "tear",
    "variant": {
@@ -247,7 +311,37 @@
       "small": "a day, per family"
      },
      "source": "U.S. EPA WaterSense"
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "point-left",
+       "at": 1.0,
+       "dur": 2.0
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
     {
      "text": "Almost a third of what goes on indoors goes straight down the toilet.",
      "source": "U.S. EPA WaterSense: toilets nearly 30% of indoor use"
@@ -296,7 +390,42 @@
    "lines": [
     {
      "text": "We never see any of it arrive. It's just there, under pressure, every time we twist a handle."
+    }
+   ]
+  },
+  {
+   "set": "busstop",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "busSign": "BUS"
+   },
+   "camera": {
+    "size": "close",
+    "on": "w1",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "w1",
+     "who": "person:6111",
+     "at": [
+      1250,
+      930
+     ]
     },
+    {
+     "id": "w2",
+     "who": "person:6112",
+     "at": [
+      1480,
+      905
+     ],
+     "face": "left",
+     "age": "old"
+    }
+   ],
+   "lines": [
     {
      "text": "So what happens when the pressure goes?"
     }
@@ -368,8 +497,40 @@
    ],
    "lines": [
     {
-     "text": "There's still some water left in the pipes and the water tower, so houses at the bottom of the hill get a trickle."
-    },
+     "text": "There's still some water in the pipes, so houses at the bottom of the hill get a trickle."
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "OPEN",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "c",
+     "crowd": {
+      "n": 3,
+      "seed": 6211,
+      "area": [
+       200,
+       940,
+       1700,
+       1000
+      ],
+      "walk": "both",
+      "speed": 50
+     }
+    }
+   ],
+   "lines": [
     {
      "text": "The top floors of the tall buildings get nothing at all."
     }
@@ -382,7 +543,7 @@
     "hallSign": "APARTMENTS"
    },
    "camera": {
-    "size": "medium",
+    "size": "close",
     "on": "mortimer",
     "move": "push"
    },
@@ -407,7 +568,21 @@
     {
      "text": "Tall buildings use electric booster pumps to lift water to the upper floors.",
      "source": "Consulting-Specifying Engineer (2025)"
-    },
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "hallSign": "APARTMENTS"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "lines": [
     {
      "text": "No pressure at the bottom, no water at the top."
     }
@@ -440,7 +615,7 @@
    "stamp": "HOUR 3",
    "vo": true,
    "variant": {
-    "shopSign": "WATER: 2 PER PERSON"
+    "shopSign": "2 PER PERSON"
    },
    "camera": {
     "size": "medium",
@@ -468,7 +643,38 @@
    "lines": [
     {
      "text": "Mrs. Gristle's bottled water is gone before lunch."
-    },
+    }
+   ]
+  },
+  {
+   "set": "supermarket",
+   "vo": true,
+   "variant": {
+    "shopSign": "2 PER PERSON"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "actors": [
+    {
+     "id": "gristle",
+     "who": "gristle",
+     "at": [
+      1690,
+      880
+     ],
+     "layer": "behind",
+     "actions": [
+      {
+       "do": "shrug",
+       "at": 1.0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "lines": [
     {
      "text": "She puts up a sign, two per person, about an hour too late."
     }
@@ -506,7 +712,41 @@
    "lines": [
     {
      "text": "By the afternoon, the cafés close. So do the schools."
-    },
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "vo": true,
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "medium",
+    "on": [
+     960,
+     600
+    ],
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "c",
+     "crowd": {
+      "n": 5,
+      "seed": 6302,
+      "area": [
+       -200,
+       760,
+       2100,
+       1000
+      ],
+      "walk": "both",
+      "speed": 70
+     }
+    }
+   ],
+   "lines": [
     {
      "text": "It isn't about drinking. You can't run a kitchen, or a building full of children, without washing hands and flushing toilets."
     }
@@ -555,7 +795,49 @@
    "lines": [
     {
      "text": "By nightfall, the roads out of town are busy."
+    }
+   ]
+  },
+  {
+   "set": "busstop",
+   "vo": true,
+   "dark": 0.55,
+   "variant": {
+    "sky": "night",
+    "busSign": "BUS"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "w2",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "w1",
+     "who": "person:6211",
+     "at": [
+      1250,
+      930
+     ]
     },
+    {
+     "id": "w2",
+     "who": "person:6212",
+     "at": [
+      1480,
+      905
+     ],
+     "face": "left",
+     "actions": [
+      {
+       "do": "nod",
+       "at": 2.0,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "lines": [
     {
      "text": "People drive to friends in the next town for a shower, and come back with every container they own, full."
     }
@@ -584,8 +866,8 @@
      "actions": [
       {
        "do": "point-left",
-       "at": 2.0,
-       "dur": 2.5
+       "at": 1.0,
+       "dur": 2.0
       }
      ],
      "face": "left"
@@ -594,9 +876,60 @@
    "lines": [
     {
      "text": "Day one, and that single flush has been used."
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-left"
+   },
+   "actors": [
     {
-     "text": "Every house learns the same trick: pour a bucket of water into the bowl, and it flushes. Then you need another bucket."
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "shrug",
+       "at": 2.0,
+       "dur": 1.6
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Every house learns the same trick: pour a bucket of water into the bowl, and it flushes."
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "Bucket 1: flush",
+     "Bucket 2: flush",
+     "Bucket 3: flush",
+     "Bucket 4: ..."
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "lines": [
+    {
+     "text": "Then you need another bucket."
     }
    ]
   },
@@ -633,28 +966,20 @@
    "lines": [
     {
      "text": "The city sets up water points in car parks. Trucks of bottles, and a long, polite queue."
-    },
-    {
-     "text": "Emergency advice says to store one gallon per person, per day, for at least three days.",
-     "card": {
-      "big": "1 gal",
-      "small": "per person, per day"
-     },
-     "source": "CDC; Ready.gov"
     }
    ]
   },
   {
    "set": "street",
-   "camera": {
-    "size": "close",
-    "on": "mortimer",
-    "move": "push"
-   },
    "variant": {
     "sky": "day",
     "sign": "WATER",
     "atm": "CASH"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
    },
    "actors": [
     {
@@ -666,11 +991,50 @@
      ],
      "actions": [
       {
+       "do": "raise",
+       "at": 1.0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "text": "Emergency advice says to store one gallon per person, per day, for at least three days.",
+     "card": {
+      "big": "1 gal",
+      "small": "per person, per day"
+     },
+     "source": "CDC; Ready.gov"
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
        "do": "shrug",
        "at": 1.0,
        "dur": 1.8
       }
-     ]
+     ],
+     "face": "left"
     }
    ],
    "lines": [
@@ -715,7 +1079,25 @@
    "lines": [
     {
      "text": "Day two, and the hospital has a problem you might not expect."
-    },
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "DIALYSIS",
+     "1 session: ~120 gal",
+     "purified water",
+     "x every patient"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "lines": [
     {
      "text": "A single dialysis session uses roughly a hundred and twenty gallons of purified water.",
      "card": {
@@ -756,7 +1138,45 @@
    ],
    "lines": [
     {
-     "text": "Tankers arrive at the back door. Planned operations are postponed. Patients who can travel are sent to the next town."
+     "text": "Tankers arrive at the back door. Planned operations are postponed."
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "hallSign": "COUNTY HOSPITAL"
+   },
+   "camera": {
+    "size": "medium",
+    "on": [
+     900,
+     700
+    ],
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "q",
+     "crowd": {
+      "n": 5,
+      "seed": 6502,
+      "area": [
+       -60,
+       1000,
+       1700,
+       1040
+      ],
+      "queue": true,
+      "fidget": true
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "Patients who can travel are sent to the next town."
     }
    ]
   },
@@ -793,7 +1213,40 @@
    "lines": [
     {
      "text": "Then there's fire. Hydrants are fed by the same pipes."
-    },
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "FIRE",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "close",
+    "on": "f",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "f",
+     "who": "person:6601",
+     "at": [
+      1100,
+      985
+     ],
+     "actions": [
+      {
+       "do": "shrug",
+       "at": 1.5,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "lines": [
     {
      "text": "Fire engines carry their own tank, but once it's empty, they have to drive somewhere else to refill."
     }
@@ -819,6 +1272,34 @@
      "at": [
       1250,
       960
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "text": "By day three, the town smells different."
+    }
+   ]
+  },
+  {
+   "set": "laundromat",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "laundrySign": "CLOSED: NO WATER"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "l",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "l",
+     "who": "person:6701",
+     "at": [
+      1250,
+      960
      ],
      "actions": [
       {
@@ -830,9 +1311,6 @@
     }
    ],
    "lines": [
-    {
-     "text": "By day three, the town smells different."
-    },
     {
      "text": "Bins fill with paper plates. Laundry piles up. Hand sanitiser becomes the most popular item in the shop."
     }
@@ -1009,7 +1487,7 @@
      "actions": [
       {
        "do": "nod",
-       "at": 3.0,
+       "at": 2.0,
        "dur": 1.0
       }
      ],
@@ -1019,7 +1497,38 @@
    "lines": [
     {
      "text": "Nobody in town goes thirsty. The trucks see to that."
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "night",
+    "jarEmpty": true
+   },
+   "dark": 0.5,
+   "glow": [
+    1450,
+    700,
+    520
+   ],
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
     {
      "text": "The danger is slower: dirty hands, dirty dishes, and the stomach bugs that spread when nobody can wash."
     }
@@ -1057,9 +1566,64 @@
    "lines": [
     {
      "text": "By day five, the town has a routine."
-    },
+    }
+   ]
+  },
+  {
+   "set": "market",
+   "vo": true,
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "medium",
+    "on": [
+     960,
+     600
+    ],
+    "move": "pan-left"
+   },
+   "actors": [
     {
-     "text": "Someone with a well becomes very popular. Rain barrels are suddenly interesting. And everyone knows exactly how many bottles are left under the sink."
+     "id": "c",
+     "crowd": {
+      "n": 6,
+      "seed": 6852,
+      "area": [
+       -200,
+       760,
+       2100,
+       1000
+      ],
+      "walk": "both",
+      "speed": 90
+     }
+    }
+   ],
+   "lines": [
+    {
+     "text": "Someone with a well becomes very popular. Rain barrels are suddenly interesting."
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "UNDER THE SINK",
+     "Bottles: 4",
+     "People: 3",
+     "Days left: ?"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "lines": [
+    {
+     "text": "And everyone knows exactly how many bottles are left under the sink."
     }
    ]
   },
@@ -1087,7 +1651,7 @@
      "actions": [
       {
        "do": "point-right",
-       "at": 3.0,
+       "at": 2.0,
        "dur": 2.5
       }
      ]
@@ -1096,7 +1660,38 @@
    "lines": [
     {
      "text": "On day seven, the pump is fixed. And the taps still don't run clean."
-    },
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "hallSign": "WATER WORKS"
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "actors": [
+    {
+     "id": "w",
+     "who": "person:6901",
+     "at": [
+      1100,
+      985
+     ],
+     "actions": [
+      {
+       "do": "nod",
+       "at": 2.5,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "lines": [
     {
      "text": "Empty pipes can suck in dirt, so they have to be refilled slowly, flushed, and tested."
     }
@@ -1133,7 +1728,31 @@
    "lines": [
     {
      "text": "So the water comes back brown, then cloudy, then clear, with a boil-water notice attached."
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
     {
      "text": "You can flush again. You just can't trust the glass yet."
     }
@@ -1154,7 +1773,7 @@
      {
       "name": "United States of America",
       "label": "Jackson 2022 · Asheville 2024",
-      "at": 1.6,
+      "at": 1.0,
       "offset": [
        -260,
        -60
@@ -1163,7 +1782,7 @@
      {
       "name": "South Africa",
       "label": "Cape Town 2018",
-      "at": 3.4,
+      "at": 2.4,
       "offset": [
        60,
        60
@@ -1182,8 +1801,8 @@
      "actions": [
       {
        "do": "point-left",
-       "at": 2.0,
-       "dur": 3.0
+       "at": 1.0,
+       "dur": 2.5
       }
      ]
     }
@@ -1213,7 +1832,7 @@
      "id": "q",
      "crowd": {
       "n": 6,
-      "seed": 6901,
+      "seed": 6911,
       "area": [
        200,
        920,
@@ -1229,7 +1848,43 @@
     {
      "text": "In August 2022, flooding hit the main treatment plant in Jackson, Mississippi, whose pumps were already failing.",
      "source": "NPR (2022)"
-    },
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "sign": "WATER",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "medium",
+    "on": [
+     850,
+     750
+    ],
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "q",
+     "crowd": {
+      "n": 6,
+      "seed": 6912,
+      "area": [
+       200,
+       920,
+       1500,
+       1000
+      ],
+      "queue": true,
+      "fidget": true
+     }
+    }
+   ],
+   "lines": [
     {
      "text": "More than a hundred and fifty thousand people lost safe drinking water.",
      "card": {
@@ -1309,7 +1964,49 @@
     {
      "text": "In 2024, Hurricane Helene tore up the pipes that feed Asheville, North Carolina.",
      "source": "U.S. EPA (2024)"
+    }
+   ]
+  },
+  {
+   "set": "busstop",
+   "vo": true,
+   "variant": {
+    "sky": "day",
+    "busSign": "NO WATER"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "s2",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "s1",
+     "who": "person:7011",
+     "at": [
+      1250,
+      930
+     ]
     },
+    {
+     "id": "s2",
+     "who": "person:7012",
+     "at": [
+      1480,
+      905
+     ],
+     "face": "left",
+     "age": "old",
+     "actions": [
+      {
+       "do": "nod",
+       "at": 2.0,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "lines": [
     {
      "text": "The city-wide boil-water notice wasn't lifted until mid-November, almost eight weeks later.",
      "card": {
@@ -1324,16 +2021,15 @@
    "set": "street",
    "transition": "ink",
    "stamp": "CAPE TOWN, 2018",
+   "variant": {
+    "sky": "day",
+    "sign": "50 L",
+    "atm": "OFF"
+   },
    "camera": {
     "size": "medium",
     "on": "mortimer",
     "move": "push"
-   },
-   "variant": {
-    "sky": "day",
-    "locale": "us",
-    "sign": "50 L",
-    "atm": "OFF"
    },
    "actors": [
     {
@@ -1356,14 +2052,68 @@
     {
      "text": "And in 2018, Cape Town counted down to 'Day Zero', when the taps would be switched off for four million people.",
      "source": "City of Cape Town; Wikipedia: Cape Town water crisis"
-    },
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "CAPE TOWN, 2018",
+     "50 litres",
+     "per person, per day",
+     "Day Zero: April?"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "pan-right"
+   },
+   "lines": [
     {
-     "text": "Residents were limited to fifty litres a day each. It worked. Day Zero never came.",
+     "text": "Residents were limited to fifty litres a day each.",
      "card": {
       "big": "50 L",
       "small": "per person, per day"
      },
-     "source": "SAnews (2018); City of Cape Town"
+     "source": "SAnews (2018)"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "variant": {
+    "sky": "day",
+    "sign": "50 L",
+    "atm": "OFF"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      760,
+      985
+     ],
+     "actions": [
+      {
+       "do": "nod",
+       "at": 0.8,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "text": "It worked. Day Zero never came.",
+     "source": "Wikipedia: Cape Town water crisis"
     }
    ]
   },
@@ -1375,8 +2125,41 @@
     "hallSign": "CITY HALL"
    },
    "camera": {
-    "size": "medium",
+    "size": "close",
     "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      760,
+      985
+     ],
+     "actions": [
+      {
+       "do": "raise",
+       "at": 0.5,
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "text": "So what actually helps?"
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "variant": {
+    "sky": "day",
+    "hallSign": "CITY HALL"
+   },
+   "camera": {
+    "size": "wide",
     "move": "pan-right"
    },
    "actors": [
@@ -1390,16 +2173,13 @@
      "actions": [
       {
        "do": "point-right",
-       "at": 3.0,
+       "at": 2.0,
        "dur": 2.5
       }
      ]
     }
    ],
    "lines": [
-    {
-     "text": "So what actually helps?"
-    },
     {
      "text": "Mostly, boring maintenance. Spare pumps, backup power, and fixing old pipes before they break, not after."
     }
@@ -1426,8 +2206,8 @@
      "actions": [
       {
        "do": "shrug",
-       "at": 3.0,
-       "dur": 2.0
+       "at": 1.0,
+       "dur": 1.6
       }
      ],
      "face": "left"
@@ -1436,7 +2216,38 @@
    "lines": [
     {
      "text": "And at home, the boring things win again."
-    },
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "variant": {
+    "sky": "day"
+   },
+   "camera": {
+    "size": "medium",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      1350,
+      980
+     ],
+     "actions": [
+      {
+       "do": "point-left",
+       "at": 1.5,
+       "dur": 2.0
+      }
+     ],
+     "face": "left"
+    }
+   ],
+   "lines": [
     {
      "text": "A few big bottles in a cupboard. Wipes. Bin bags. And knowing that a bucket can flush a toilet."
     }
@@ -1490,7 +2301,7 @@
      "actions": [
       {
        "do": "raise",
-       "at": 3.0,
+       "at": 1.0,
        "dur": 1.6
       }
      ]
@@ -1509,7 +2320,42 @@
    "lines": [
     {
      "text": "We only notice water when it stops."
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "variant": {
+    "sky": "dusk",
+    "sign": "OPEN",
+    "atm": "CASH"
+   },
+   "camera": {
+    "size": "close",
+    "on": "mortimer",
+    "move": "push"
+   },
+   "actors": [
+    {
+     "id": "mortimer",
+     "who": "mortimer",
+     "at": [
+      760,
+      985
+     ]
     },
+    {
+     "id": "tally",
+     "who": "tally",
+     "at": [
+      1560,
+      300
+     ],
+     "scale": 0.95,
+     "perch": true
+    }
+   ],
+   "lines": [
     {
      "text": "So, tonight, count how many times you turn on a tap without thinking about it."
     }
@@ -1523,24 +2369,16 @@
  ],
  "thumbnail": [
   {
-   "time": 21.5,
-   "shift": 380,
+   "time": 12.0,
    "title": [
     "1 FLUSH",
     "LEFT"
    ],
-   "stamp": "NO WATER",
-   "accent": 1
-  },
-  {
-   "time": 136.0,
-   "shift": 380,
-   "title": [
-    "NO WATER",
-    "7 DAYS"
-   ],
-   "stamp": "WHAT IF?",
-   "accent": 1
+   "accent": 1,
+   "shift": 0,
+   "size": 210,
+   "ty": 330,
+   "face": {}
   }
  ]
 }

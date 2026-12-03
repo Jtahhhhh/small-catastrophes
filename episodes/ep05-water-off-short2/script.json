@@ -1,5 +1,5 @@
 {
- "title": "Why hospitals panic when the water stops",
+ "title": "One dialysis session uses about 120 gallons of water.",
  "voice": "bm_george",
  "speed": 0.95,
  "fps": 24,
@@ -9,34 +9,27 @@
  ],
  "thumbnail": [
   {
-   "time": 21.5,
-   "shift": 380,
+   "time": 12.0,
    "title": [
     "1 FLUSH",
     "LEFT"
    ],
-   "stamp": "NO WATER",
-   "accent": 1
-  },
-  {
-   "time": 136.0,
-   "shift": 380,
-   "title": [
-    "NO WATER",
-    "7 DAYS"
-   ],
-   "stamp": "WHAT IF?",
-   "accent": 1
+   "accent": 1,
+   "shift": 0,
+   "size": 210,
+   "ty": 330,
+   "face": {}
   }
  ],
- "hook": "Why hospitals panic when the water stops",
+ "hook": "One dialysis session uses about 120 gallons of water.",
  "vertical": true,
  "vstyle": "full",
  "source_episode": "ep05-water-off",
  "source_shots": [
-  16,
-  17,
-  18
+  28,
+  29,
+  30,
+  31
  ],
  "shots": [
   {
@@ -71,7 +64,25 @@
    "lines": [
     {
      "text": "Day two, and the hospital has a problem you might not expect."
-    },
+    }
+   ]
+  },
+  {
+   "set": "table",
+   "insert": {
+    "prop": "ledger",
+    "text": [
+     "DIALYSIS",
+     "1 session: ~120 gal",
+     "purified water",
+     "x every patient"
+    ]
+   },
+   "camera": {
+    "size": "wide",
+    "move": "push"
+   },
+   "lines": [
     {
      "text": "A single dialysis session uses roughly a hundred and twenty gallons of purified water.",
      "card": {
@@ -112,49 +123,48 @@
    ],
    "lines": [
     {
-     "text": "Tankers arrive at the back door. Planned operations are postponed. Patients who can travel are sent to the next town."
+     "text": "Tankers arrive at the back door. Planned operations are postponed."
     }
    ]
   },
   {
-   "set": "street",
-   "transition": "iris",
+   "set": "hall",
    "vo": true,
    "variant": {
     "sky": "day",
-    "sign": "FIRE",
-    "atm": "CASH"
+    "hallSign": "COUNTY HOSPITAL"
    },
    "camera": {
-    "size": "wide",
+    "size": "medium",
+    "on": [
+     900,
+     700
+    ],
     "move": "push"
    },
    "actors": [
     {
-     "id": "f",
-     "who": "person:6601",
-     "at": [
-      1100,
-      985
-     ],
-     "actions": [
-      {
-       "do": "nod",
-       "at": 2.0,
-       "dur": 1.0
-      }
-     ]
+     "id": "q",
+     "crowd": {
+      "n": 5,
+      "seed": 6502,
+      "area": [
+       -60,
+       1000,
+       1700,
+       1040
+      ],
+      "queue": true,
+      "fidget": true
+     }
     }
    ],
    "lines": [
     {
-     "text": "Then there's fire. Hydrants are fed by the same pipes."
+     "text": "Patients who can travel are sent to the next town."
     },
     {
-     "text": "Fire engines carry their own tank, but once it's empty, they have to drive somewhere else to refill."
-    },
-    {
-     "text": "The full story is on Small Catastrophes."
+     "text": "That's the problem nobody expects."
     }
    ]
   }
