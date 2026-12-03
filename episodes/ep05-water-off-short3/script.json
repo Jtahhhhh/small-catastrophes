@@ -38,7 +38,8 @@
    "variant": {
     "sky": "day",
     "sign": "50 L",
-    "atm": "OFF"
+    "atm": "OFF",
+    "noBills": true
    },
    "camera": {
     "size": "medium",
@@ -93,7 +94,10 @@
      },
      "source": "SAnews (2018)"
     }
-   ]
+   ],
+   "variant": {
+    "noBills": true
+   }
   },
   {
    "set": "street",
@@ -103,7 +107,8 @@
    "variant": {
     "sky": "day",
     "sign": "WATER",
-    "atm": "CASH"
+    "atm": "CASH",
+    "noBills": true
    },
    "camera": {
     "size": "wide",
@@ -139,7 +144,8 @@
    "variant": {
     "sky": "day",
     "sign": "WATER",
-    "atm": "CASH"
+    "atm": "CASH",
+    "noBills": true
    },
    "camera": {
     "size": "medium",
@@ -180,7 +186,8 @@
   {
    "set": "home",
    "variant": {
-    "sky": "day"
+    "sky": "day",
+    "noBills": true
    },
    "camera": {
     "size": "close",

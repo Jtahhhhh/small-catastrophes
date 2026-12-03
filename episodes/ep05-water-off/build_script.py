@@ -167,8 +167,9 @@ plan=[
  dict(segment='Already happened: Jackson 2022, Asheville 2024, Cape Town 2018',locations=['board: map','street queue','hall + headline','busstop','street close']),
  dict(segment='What helps, outro',locations=['hall','home','insert: list','street dusk','end screen 15 s']),
 ]
+for s in S: s['variant']={**s.get('variant',{}),'noBills':True}   # no loose banknotes in a water episode
 doc=dict(title='What If the Tap Water Stopped? Jackson Lived It in 2022',voice='bm_george',speed=0.95,fps=24,size=[1920,1080],plan=plan,shots=S,
- thumbnail=[dict(time=12.0,title=['1 FLUSH','LEFT'],accent=1,shift=0,size=210,ty=330,face={})])
+ thumbnail=[dict(time=141.0,title=['1 FLUSH','LEFT'],accent=1,shift=0,size=210,ty=330,face={})])
 os.makedirs('episodes/ep05-water-off',exist_ok=True)
 json.dump(doc,open('episodes/ep05-water-off/script.json','w'),indent=1,ensure_ascii=False)
 w=sum(len(l['text'].split()) for s in S for l in s.get('lines',[]))

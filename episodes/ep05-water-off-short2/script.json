@@ -37,7 +37,8 @@
    "stamp": "DAY 2",
    "variant": {
     "sky": "day",
-    "hallSign": "COUNTY HOSPITAL"
+    "hallSign": "COUNTY HOSPITAL",
+    "noBills": true
    },
    "camera": {
     "size": "medium",
@@ -91,14 +92,18 @@
      },
      "source": "B. Braun, hemodialysis water consumption"
     }
-   ]
+   ],
+   "variant": {
+    "noBills": true
+   }
   },
   {
    "set": "hall",
    "vo": true,
    "variant": {
     "sky": "day",
-    "hallSign": "COUNTY HOSPITAL"
+    "hallSign": "COUNTY HOSPITAL",
+    "noBills": true
    },
    "camera": {
     "size": "wide",
@@ -132,7 +137,8 @@
    "vo": true,
    "variant": {
     "sky": "day",
-    "hallSign": "COUNTY HOSPITAL"
+    "hallSign": "COUNTY HOSPITAL",
+    "noBills": true
    },
    "camera": {
     "size": "medium",

@@ -37,7 +37,8 @@
    "set": "home",
    "stamp": "HOUR 0",
    "variant": {
-    "sky": "dusk"
+    "sky": "dusk",
+    "noBills": true
    },
    "camera": {
     "size": "close",
@@ -87,12 +88,16 @@
     {
      "text": "Right now, the most valuable water you own is sitting in the tank behind your toilet."
     }
-   ]
+   ],
+   "variant": {
+    "noBills": true
+   }
   },
   {
    "set": "home",
    "variant": {
-    "sky": "dusk"
+    "sky": "dusk",
+    "noBills": true
    },
    "camera": {
     "size": "medium",
@@ -127,7 +132,8 @@
   {
    "set": "home",
    "variant": {
-    "sky": "day"
+    "sky": "day",
+    "noBills": true
    },
    "camera": {
     "size": "wide",
@@ -179,7 +185,10 @@
     {
      "text": "So before you turn on the tap, check the tank."
     }
-   ]
+   ],
+   "variant": {
+    "noBills": true
+   }
   }
  ]
 }

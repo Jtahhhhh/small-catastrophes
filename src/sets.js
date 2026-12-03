@@ -50,7 +50,7 @@ export const SETS = {
       ground(ctx, 600, '#8f7b58', true);
       storefront(ctx, 430, 650, 1.05, V.sign); atm(ctx, 1080, 660, 0.9, V.atm); lamp(ctx, 1500, 690, 1.25);
       if (!V.noCart) cart(ctx, 1290, 900, 1.0);
-      bill(ctx, 1000, 975, 0.9, 0.3, V.cur); bill(ctx, 1700, 1010, 0.8, -0.4, V.cur);
+      if (!V.noBills) { bill(ctx, 1000, 975, 0.9, 0.3, V.cur); bill(ctx, 1700, 1010, 0.8, -0.4, V.cur); }  // loose cash is the Ep 1 world
     },
   },
   supermarket: {
@@ -127,7 +127,7 @@ export const SETS = {
       shape(ctx, [[-1200, 690], [3100, 680], [3100, 720], [-1200, 730]], { fill: '#6d6150', outline: 5 });     // curb
       shelter(ctx, 1350, 700, 1.0, V.busSign);
       meter(ctx, 430, 780, 1.1, 'COINS'); meter(ctx, 200, 790, 1.1, 'COINS');
-      bill(ctx, 760, 990, 0.8, 0.5, V.cur);
+      if (!V.noBills) bill(ctx, 760, 990, 0.8, 0.5, V.cur);
     },
   },
   laundromat: {
@@ -154,7 +154,7 @@ export const SETS = {
       ground(ctx, 610, '#9a8258', true);
       const cols = [PAL.red, PAL.mustard, PAL.moss, '#3f5560', PAL.red];
       [-150, 300, 750, 1200, 1650, 2100].forEach((x, n) => stall(ctx, x, 700, 0.95, cols[n % cols.length], n + 1, n % 2 ? 'goods' : 'fruit'));
-      bill(ctx, 980, 1000, 0.8, -0.3, V.cur);
+      if (!V.noBills) bill(ctx, 980, 1000, 0.8, -0.3, V.cur);
     },
     front(ctx) { crate(ctx, 120, 1100, 1.3, 1); crate(ctx, 1840, 1110, 1.4, 2); },
   },
