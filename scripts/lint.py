@@ -10,7 +10,10 @@ WPS, GAP = 2.45, 0.35                     # bm_george at speed 0.95 ≈ 2.45 wor
 MAX_SAME_RUN = 2                          # same location at most 2 shots in a row
 MAX_SAME_SECONDS = 30                     # …and at most 30 s in a row
 MAX_BOARD_SHARE = 0.25                    # charts / maps / board shots ≤ 25 % of runtime
-MAX_SHOT = 12.5                           # seconds, warning
+MAX_SHOT = 6                              # seconds, warning (v0.6: a new picture every ≤6 s)
+HARD_MAX_SHOT = 10                        # seconds, error
+HOOK_WINDOW = 15                          # v0.6: no intro sting / self-introduction before this second
+MAX_SHORT = 35                            # vertical Shorts: seconds
 MIN_LOCATIONS = 6
 NUMBERY = re.compile(r"\b(percent|million|billion|thousand|hundred|half|one in|two out of|three out of|\d)", re.I)
 
@@ -47,12 +50,23 @@ def main(path):
     board = sum(d for s, d in zip(shots, durs) if kind(s) == 'board')
     if board / total > MAX_BOARD_SHARE: errs.append(f'board/chart shots are {board / total:.0%} of runtime (max {MAX_BOARD_SHARE:.0%})')
     for n, (s, d) in enumerate(zip(shots, durs)):
-        if d > MAX_SHOT: warns.append(f'shot {n}: {d:.1f}s long ({s["set"]}) — split it or add a move')
+        if d > HARD_MAX_SHOT and not s.get('duration'): errs.append(f'shot {n}: {d:.1f}s long ({s["set"]}) — split it')
+        elif d > MAX_SHOT and not s.get('duration'): warns.append(f'shot {n}: {d:.1f}s long ({s["set"]}) — split it or add a move')
         has_src = s.get('source') or (s.get('chart') or {}).get('source') or (s.get('map') or {}).get('source') or (s.get('headline') or {}).get('source')
         for l in s.get('lines', []):
             if NUMBERY.search(l['text']) and not (l.get('source') or has_src): warns.append(f'shot {n}: number without source: "{l["text"][:60]}"')
+    # v0.6 opening rules: the stakes come first, the channel introduces itself only after the hook
+    starts = [sum(durs[:n]) for n in range(len(shots))]
+    for n, s in enumerate(shots):
+        if starts[n] >= HOOK_WINDOW: break
+        if s.get('brand') == 'intro': errs.append(f'shot {n}: intro sting at {starts[n]:.0f}s — move it after {HOOK_WINDOW}s')
+        for l in s.get('lines', []):
+            if re.search(r"\bI'm Mortimer|this is a small catastrophe", l['text'], re.I): errs.append(f'shot {n}: self-introduction at {starts[n]:.0f}s — move it after {HOOK_WINDOW}s')
+    if script.get('vertical'):
+        if total > MAX_SHORT: errs.append(f'Short is {total:.0f}s (max {MAX_SHORT}s)')
+        if (shots[0].get('camera') or {}).get('size', 'wide') == 'wide': warns.append('Short opens on a wide shot — open on the strangest close-up')
     places = collections.Counter(place(s) for s in shots if kind(s) not in ('board', 'insert', 'panels', 'brand'))
-    if len(places) < MIN_LOCATIONS: errs.append(f'only {len(places)} locations (min {MIN_LOCATIONS})')
+    if len(places) < MIN_LOCATIONS and not script.get('vertical'): errs.append(f'only {len(places)} locations (min {MIN_LOCATIONS})')
 
     share = collections.Counter()
     for s, d in zip(shots, durs): share[kind(s)] += d

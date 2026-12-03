@@ -1658,6 +1658,18 @@
  ],
  "thumbnail": [
   {
+   "time": 111,
+   "title": [
+    "FRIDGE:",
+    "4 HOURS"
+   ],
+   "accent": 1,
+   "shift": 0,
+   "size": 210,
+   "ty": 330,
+   "face": {}
+  },
+  {
    "time": 17.27,
    "shift": 380,
    "title": [

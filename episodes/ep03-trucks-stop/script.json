@@ -1657,6 +1657,18 @@
  ],
  "thumbnail": [
   {
+   "time": 161,
+   "title": [
+    "EMPTY",
+    "SHELVES"
+   ],
+   "accent": 1,
+   "shift": 0,
+   "size": 210,
+   "ty": 330,
+   "face": {}
+  },
+  {
    "time": 17.15,
    "shift": 380,
    "title": [

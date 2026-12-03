@@ -11,6 +11,17 @@ Everything in the browser happens in the user's Chrome (Claude in Chrome tools).
 - Short 1: 07:00 VN on the long video's day. Short 2: 00:00 VN next day. Short 3: 07:00 VN next day.
 - Production morning: script to the user ~09:00 for approval, finished files ~10:45 for approval, then schedule.
 
+## v0.6 rules (from the 3 Dec 2026 review: CTR 1.3%, avg view 1:12, Shorts 41% stayed)
+- **Angle:** lead with the real precedent. Title = search phrase + real case with place/year,
+  e.g. "What If Money Disappeared Overnight? India Tried It in 2016". The top Short so far is the real-event one.
+- **Thumbnail:** `"face": {}` in the thumbnail spec (Mortimer close-up, alarmed) + max 3 words that do NOT repeat the title,
+  no stamp. Run `yt-package/title.py --title … --thumb …` before rendering.
+- **First 15 s:** the worst consequence and its picture first; no intro sting and no "I'm Mortimer Penny" before 0:15 (lint errors).
+- **Pacing:** a new picture every ≤6 s (lint warns >6 s, errors >10 s). Split long lines across shots
+  (same place, different camera size/angle) rather than holding one frame.
+- **Shorts are written for 9:16, not cut down:** ≤35 s (lint error), open on the strangest close-up (not a wide street),
+  hook line = the surprising fact, last line loops back to the first.
+
 ## Production session
 1. Ask the user for the topic first (AskUserQuestion).
 2. `git pull`; `mkdir -p ~/.claude/youtube && cp .claude/youtube/voice.md ~/.claude/youtube/`.

@@ -44,6 +44,13 @@ Render speed on 2 CPU cores: ~1.6 s of render per 1 s of video (19 s demo in 31 
    12.5 s and on numbers without a `source`.
 3. A place is set + locale: the U.S. street and the Indian street count as different places.
 
+## v0.6 additions
+
+| Key | What |
+|---|---|
+| `thumbnail.face` | `{x, y, s, look, tilt, lean}` — alarmed Mortimer close-up on the right; title shrinks to fit the left side |
+| `lint.py` | shots warn >6 s, error >10 s; no intro sting or self-introduction before 0:15; Shorts ≤35 s and should open on a close-up |
+
 ## v0.5 additions
 
 | Key | What |

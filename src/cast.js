@@ -3,7 +3,7 @@
 import { PAL, ellipse, ink, shape, dot, handText } from './ink.js';
 
 const P = (pts) => pts.map(([x, y]) => [x, y]);
-export const POSE = { mouth: 0, viseme: 0, blink: 0, look: 0, crack: false };
+export const POSE = { mouth: 0, viseme: 0, blink: 0, look: 0, crack: false, alarm: false };
 
 // Mouth shapes driven by the narration: 0 closed, 1 open (A), 2 round (O/U), 3 wide (E/S)
 export function drawMouth(c, x, y, k = 1) {
@@ -52,10 +52,13 @@ export const MORTIMER = [
       for (const sx of [-1, 1]) {                                                        // spectacles
         shape(c, ellipse(sx * 27, -482, 24, 24, 18, 0.05, 44 + sx), { fill: '#f1ead8', outline: 6 });
         if (POSE.blink > 0.5) ink(c, P([[sx * 27 - 14, -482], [sx * 27 + 14, -481]]), { size: 4 });
-        else dot(c, sx * 27 + 4 + POSE.look * 8, -480, 5.5);
+        else dot(c, sx * 27 + 4 + POSE.look * 8, -480, POSE.alarm ? 3.5 : 5.5);       // alarm: pin-prick pupils
+        if (POSE.alarm) ink(c, P([[sx * 10, -526], [sx * 28, -524], [sx * 46, -512]]), { size: 5 });   // worried brows: inner ends up
       }
       ink(c, P([[-4, -484], [4, -484]]), { size: 4 });
-      drawMouth(c, 1, -428);                                                              // mouth (visemes)
+      if (POSE.alarm) { shape(c, ellipse(2, -426, 12, 20, 12, 0.1, 49), { fill: '#3a1f1a', outline: 4 });  // gasp
+        shape(c, P([[50, -520], [58, -500], [52, -490], [44, -500]]), { fill: '#bcd3d8', outline: 3 }); } // sweat drop
+      else drawMouth(c, 1, -428);                                                         // mouth (visemes)
       ink(c, P([[-6, -548], [-14, -572], [-4, -590]]), { size: 4 });                      // hair tuft
       ink(c, P([[4, -550], [10, -578], [24, -586]]), { size: 4 });
       ink(c, P([[-2, -551], [0, -580]]), { size: 3.5 });

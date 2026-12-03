@@ -36,5 +36,5 @@ AI-assisted and is disclosed as such on YouTube.
 ## My format
 
 Long video 6–8 minutes, no intro card, opens on the first clock time within 3 seconds. Chapters in
-the description. Three Shorts per episode cut from shots of the long video, under 60 s, each with
-its own hook line. English only. Facebook gets only the Shorts as Reels.
+the description. Three Shorts per episode written for 9:16 (they may reuse sets and lines, but are
+not trimmed long-video shots), 35 s or less, opening on the strangest close-up, each with its own hook line. English only. Facebook gets only the Shorts as Reels.

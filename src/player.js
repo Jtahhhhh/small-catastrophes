@@ -406,9 +406,15 @@ window.thumbnail = (spec) => {
   if (spec.shift > 0) { o.save(); o.globalAlpha = 1; o.drawImage(shot, 0, 0, 2, H, 0, 0, spec.shift, H); o.restore(); }
   const g = o.createLinearGradient(0, 0, W * 0.62, 0); g.addColorStop(0, 'rgba(20,14,10,0.88)'); g.addColorStop(1, 'rgba(20,14,10,0)');
   o.fillStyle = g; o.fillRect(0, 0, W, H);
+  if (spec.face) {                     // close-up of Mortimer, alarmed, filling the right side (v0.6 packaging)
+    const f = spec.face; o.fillStyle = 'rgba(20,14,10,0.5)'; o.fillRect(0, 0, W, H);
+    POSE.alarm = true; POSE.look = f.look ?? -0.6;
+    drawCast(o, MORTIMER, f.x ?? 1480, f.y ?? 1900, f.s ?? 3, { rot: { head: f.tilt ?? -0.08, arm_front: -0.5 }, lean: f.lean ?? 0.04 });
+    POSE.alarm = false; POSE.look = 0;
+  }
   BOIL.seed = 3; resetParts();
   let size = spec.size || 190; o.save(); o.font = `bold ${size}px "DejaVu Serif"`;      // shrink until the longest row fits 1000 px
-  const widest = Math.max(...(spec.title || ['']).map(r => o.measureText(r).width * 1.06)); o.restore(); size = Math.min(size, size * 1000 / widest);
+  const widest = Math.max(...(spec.title || ['']).map(r => o.measureText(r).width * 1.06)); o.restore(); size = Math.min(size, size * (spec.face ? 860 : 1000) / widest);
   const y0 = spec.ty || 290; (spec.title || []).forEach((r, n) => { o.save(); o.font = `bold ${size}px "DejaVu Serif"`; const w = o.measureText(r).width * 1.06; o.restore();
     titleText(o, r, 70 + w / 2, y0 + n * size * 1.02, size, { seed: 7 + n, fill: n === (spec.accent ?? 1) ? '#e8b04a' : PAL.cream }); });
   if (spec.stamp) { o.save(); o.translate(spec.sx || 340, spec.sy || 800); o.rotate(-0.08); o.font = 'bold 84px "DejaVu Serif"'; const sw = o.measureText(spec.stamp).width * 0.9 + 90;
