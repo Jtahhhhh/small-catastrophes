@@ -72,5 +72,5 @@ Create them with `create_trigger` (fresh session, requires_local_device true, ru
 | 2 Internet | NyDQFZgpzGM · 03:00 2/12 | vK0S5XilGGs, JprCPJxJ4pI, vMYKtf0eGAw |
 | 3 Trucks | -G0UstN83H4 · 03:00 4/12 | w7F59ek1miw, 0IJ0Pcx6N_I, Kp3OzR0Mk7A |
 | 4 Power | ddQ-JGsQ8fg · 00:00 6/12 | za0sS-gCwv4, OlbN0ATLCwQ, cD2CpemUP4c |
-| 5 Water | (pending) · 03:00 8/12 | a1o3CjPRB4k, inSRKoNSG6Q, tUFyhNvkl8g |
+| 5 Water | h8j_YzoF_W4 · 03:00 8/12 | a1o3CjPRB4k, inSRKoNSG6Q, tUFyhNvkl8g |
 Topics left: phone signal gone, planes stop flying, rubbish not collected, GPS fails.
